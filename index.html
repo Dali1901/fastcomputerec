@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAST COMPUTER EC — Hardware, Computadoras y Repuestos en Ecuador</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              orange: '#FF6000',
+              orangeHover: '#E65600',
+              orangeLight: '#FFF1E8',
+              dark: '#111827',
+              dark2: '#1F2937',
+              bg: '#F4F5F7',
+              border: '#E5E7EB',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background-color: #F4F5F7; color: #111827; }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in { animation: fadeSlideUp 0.2s ease-out forwards; }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- 1. BARRA SUPERIOR DE CONFIANZA -->
+  <div class="bg-[#0B0F19] text-slate-300 text-[11px] sm:text-xs border-b border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-8 flex items-center justify-between gap-4 overflow-x-auto no-scrollbar whitespace-nowrap">
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          Envíos asegurados a todo Ecuador
+        </span>
+        <span class="hidden sm:flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#FF6000]"></span>
+          Garantía local directa
+        </span>
+        <span class="hidden md:flex items-center gap-1.5">
+          Precios en USD · Cotización por WhatsApp
+        </span>
+      </div>
+      <div class="flex items-center gap-3 text-slate-400">
+        <span id="topBarCity">Guayaquil, EC</span>
+        <span>•</span>
+        <button id="topBarHelpBtn" class="hover:text-white transition-colors">Soporte WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER STICKY PRINCIPAL -->
+  <header class="sticky top-0 z-40 bg-[#111827] text-white shadow-md">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
+      <button id="brandHomeBtn" class="flex items-center gap-2.5 text-left shrink-0 focus:outline-none group">
+        <div class="w-9 h-9 rounded-lg bg-[#FF6000] text-white flex items-center justify-center font-black text-lg shadow-sm group-hover:bg-[#E65600] transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+          </svg>
+        </div>
+        <div>
+          <span id="headerStoreName" class="block font-extrabold text-base sm:text-lg leading-none tracking-tight">FAST COMPUTER EC</span>
+          <span class="block text-[10px] text-slate-400 font-medium tracking-wide uppercase mt-0.5">Hardware & Repuestos EC</span>
+        </div>
+      </button>
+
+      <div class="order-3 lg:order-2 w-full lg:flex-1 lg:max-w-2xl relative">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+        </svg>
+        <input
+          id="globalSearchInput"
+          type="text"
+          placeholder="Buscar GPU, CPU, laptop, marca, SKU o MPN (ej. RTX 5070, DDR5, SKU-101)..."
+          class="w-full pl-10 pr-10 py-2.5 rounded-lg bg-white text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#FF6000]"
+        />
+        <button id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700" title="Limpiar búsqueda">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="order-2 lg:order-3 flex items-center gap-2 shrink-0">
+        <button id="openCompareBtn" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition-colors" title="Comparar productos">
+          <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+          </svg>
+          <span class="hidden md:inline">Comparar</span>
+          <span id="compareCountBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-bold bg-sky-500 text-white">0</span>
+        </button>
+
+        <button id="openCartBtn" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold bg-[#FF6000] hover:bg-[#E65600] text-white transition-colors shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span id="headerCartTotal" class="hidden sm:inline">$0.00</span>
+          <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-extrabold bg-white text-[#FF6000]">0</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="bg-[#1F2937] border-t border-slate-700/80">
+      <div id="topCategoryNav" class="max-w-[1440px] mx-auto px-4 sm:px-6 flex items-center gap-1 overflow-x-auto no-scrollbar py-1.5 text-xs font-medium"></div>
+    </nav>
+  </header>
+
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <div class="flex items-center gap-1.5">
+        <button id="breadcrumbHome" class="hover:text-[#FF6000] font-medium">Inicio</button>
+        <span>/</span>
+        <span id="breadcrumbCategory" class="text-slate-900 font-semibold">Todo el Catálogo</span>
+      </div>
+      <div id="catalogSourceBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-[11px] font-medium text-slate-600">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+        <span>Catálogo activo</span>
+      </div>
+    </div>
+
+    <section id="heroSection" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-8 bg-gradient-to-br from-[#111827] via-[#1F2937] to-[#0F172A] rounded-xl p-6 sm:p-8 text-white relative overflow-hidden flex flex-col justify-between min-h-[210px] border border-slate-800 shadow-sm">
+        <div class="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-[#FF6000]/20 to-transparent pointer-events-none"></div>
+        <div class="relative z-10 space-y-2.5 max-w-xl">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#FF6000] text-white text-[11px] font-extrabold uppercase tracking-wider">
+            Ofertas Flash Hardware EC
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight">
+            Potencia tu PC con componentes originales y garantía local
+          </h1>
+          <p class="text-slate-300 text-xs sm:text-sm">
+            Precios reales en USD. Stock actualizado con confirmación y cotización directa por WhatsApp.
+          </p>
+        </div>
+        <div class="relative z-10 flex flex-wrap gap-2 mt-5">
+          <button data-quick-cat="Tarjetas Gráficas" class="px-3.5 py-2 rounded-lg bg-[#FF6000] hover:bg-[#E65600] text-white text-xs font-bold transition-colors">Ver Tarjetas Gráficas</button>
+          <button data-quick-cat="Laptops" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/15 transition-colors">Laptops</button>
+          <button data-quick-cat="Repuestos / Componentes" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/15 transition-colors">Repuestos</button>
+          <button data-quick-cat="PC Armadas" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/15 transition-colors">PC Armadas</button>
+        </div>
+      </div>
+      <div id="featuredDealCard" class="lg:col-span-4 bg-white rounded-xl border border-slate-200 p-5 flex flex-col justify-between shadow-sm"></div>
+    </section>
+
+    <section class="flex flex-col lg:flex-row gap-5 items-start">
+      <div class="w-full lg:w-64 shrink-0">
+        <button id="toggleFiltersMobileBtn" class="lg:hidden w-full mb-3 px-4 py-2.5 rounded-lg bg-white border border-slate-200 text-sm font-bold text-slate-800 flex items-center justify-between shadow-sm">
+          <span>Filtros técnicos</span>
+          <span id="mobileFilterIcon" class="text-xs text-slate-500">Mostrar</span>
+        </button>
+        <aside id="filtersSidebar" class="hidden lg:block bg-white border border-slate-200 rounded-xl p-4 space-y-5 shadow-sm lg:sticky lg:top-28">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h2 class="text-sm font-extrabold text-slate-900">Filtros</h2>
+            <button id="resetAllFiltersBtn" class="text-xs font-semibold text-[#FF6000] hover:underline">Limpiar todo</button>
+          </div>
+          <div class="space-y-2.5">
+            <label class="flex items-center gap-2.5 text-xs font-medium text-slate-700 cursor-pointer">
+              <input id="filterInStock" type="checkbox" class="w-4 h-4 rounded accent-[#FF6000]" />
+              <span>Solo productos en stock</span>
+            </label>
+            <label class="flex items-center gap-2.5 text-xs font-medium text-slate-700 cursor-pointer">
+              <input id="filterOnSale" type="checkbox" class="w-4 h-4 rounded accent-[#FF6000]" />
+              <span>Solo con descuento (-%)</span>
+            </label>
+          </div>
+          <div class="space-y-2 border-t border-slate-100 pt-4">
+            <label for="filterCategorySelect" class="block text-xs font-bold uppercase tracking-wider text-slate-500">Categoría</label>
+            <select id="filterCategorySelect" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium"></select>
+          </div>
+          <div class="space-y-2 border-t border-slate-100 pt-4">
+            <label for="filterBrandSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-500">Marca</label>
+            <select id="filterBrandSelect" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium"></select>
+          </div>
+          <div class="space-y-2 border-t border-slate-100 pt-4">
+            <span class="block text-xs font-bold uppercase tracking-wider text-slate-500">Condición</span>
+            <div class="space-y-1.5 text-xs text-slate-700">
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="filterCondition" value="ALL" class="accent-[#FF6000]" checked /><span>Todas</span></label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="filterCondition" value="Nuevo" class="accent-[#FF6000]" /><span>Nuevo</span></label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="filterCondition" value="Reacondicionado" class="accent-[#FF6000]" /><span>Reacondicionado</span></label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="filterCondition" value="OEM" class="accent-[#FF6000]" /><span>OEM</span></label>
+            </div>
+          </div>
+          <div class="space-y-2 border-t border-slate-100 pt-4">
+            <span class="block text-xs font-bold uppercase tracking-wider text-slate-500">Precio (USD)</span>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="filterPriceMin" type="number" min="0" placeholder="Min" class="w-full px-2.5 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs" />
+              <input id="filterPriceMax" type="number" min="0" placeholder="Max" class="w-full px-2.5 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs" />
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="flex-1 min-w-0 w-full space-y-4">
+        <div class="bg-white border border-slate-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+          <p class="text-xs sm:text-sm text-slate-600">
+            Mostrando <strong id="resultsRangeText" class="text-slate-900">0–0</strong> de <strong id="resultsTotalText" class="text-slate-900">0</strong> productos
+          </p>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="sortSelect" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium">
+              <option value="relevance">Orden: Relevancia</option>
+              <option value="price_asc">Precio: menor a mayor</option>
+              <option value="price_desc">Precio: mayor a menor</option>
+              <option value="discount_desc">Mayor descuento</option>
+              <option value="name_asc">Nombre: A - Z</option>
+            </select>
+            <select id="perPageSelect" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium">
+              <option value="12">12 / pág.</option>
+              <option value="24" selected>24 / pág.</option>
+              <option value="48">48 / pág.</option>
+            </select>
+            <div class="inline-flex rounded-lg border border-slate-200 overflow-hidden bg-slate-50">
+              <button id="viewGridBtn" class="p-1.5 bg-[#111827] text-white" title="Vista cuadrícula">Grid</button>
+              <button id="viewListBtn" class="p-1.5 text-slate-600 hover:bg-slate-200" title="Vista lista">Lista</button>
+            </div>
+          </div>
+        </div>
+        <div id="productsContainer" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        <div id="emptyState" class="hidden bg-white border border-dashed border-slate-300 rounded-xl p-12 text-center space-y-3">
+          <h3 class="text-base font-bold text-slate-900">No hay productos disponibles por el momento</h3>
+          <p class="text-xs text-slate-500">Verifica que <code>productos.csv</code> esté publicado junto a <code>index.html</code> o contáctanos por WhatsApp.</p>
+          <button id="emptyResetBtn" class="px-4 py-2 rounded-lg bg-[#FF6000] text-white text-xs font-bold">Restablecer filtros</button>
+        </div>
+        <div id="paginationBar" class="flex flex-wrap items-center justify-center gap-1.5 pt-2"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#111827] text-slate-300 mt-12 border-t border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-xs">
+      <div class="space-y-3">
+        <h3 id="footerStoreName" class="text-white text-base font-extrabold">FAST COMPUTER EC</h3>
+        <p class="text-slate-400">Hardware, PCs y componentes en Ecuador. Cotización rápida por WhatsApp.</p>
+      </div>
+      <div class="space-y-2">
+        <h4 class="text-white font-bold uppercase tracking-wider text-[11px]">Horarios</h4>
+        <p id="footerCity" class="text-slate-400">Guayaquil, Ecuador</p>
+        <p class="text-slate-400">Lun – Vie: 09:30 – 18:30</p>
+      </div>
+      <div class="space-y-2">
+        <h4 class="text-white font-bold uppercase tracking-wider text-[11px]">Envíos</h4>
+        <p class="text-slate-400">Retiro en local y envíos por courier a todo Ecuador.</p>
+      </div>
+      <div class="space-y-2">
+        <h4 class="text-white font-bold uppercase tracking-wider text-[11px]">Soporte</h4>
+        <button id="footerWhatsappBtn" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Contactar por WhatsApp</button>
+      </div>
+    </div>
+    <div class="border-t border-slate-800 py-4 text-center text-[11px] text-slate-500">
+      © <span id="footerYear">2026</span> <span id="footerCopyName">FAST COMPUTER EC</span>
+    </div>
+  </footer>
+
+  <!-- Modal Detalle Producto -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col animate-in">
+      <div class="px-5 py-3 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div class="flex items-center gap-2 text-xs">
+          <span id="modalBrand" class="font-bold text-slate-900">Marca</span>
+          <span class="text-slate-300">|</span>
+          <span id="modalSku" class="font-mono text-slate-600">SKU-000</span>
+          <span id="modalConditionBadge" class="px-2 py-0.5 rounded bg-slate-200 text-slate-800 font-semibold text-[11px]">Nuevo</span>
+        </div>
+        <button id="closeProductModalBtn" class="w-8 h-8 rounded-lg hover:bg-slate-200 flex items-center justify-center text-slate-600">✕</button>
+      </div>
+      <div class="overflow-y-auto p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-6">
+        <div class="md:col-span-5 flex flex-col gap-3">
+          <div id="modalMedia" class="aspect-square rounded-xl border border-slate-200 bg-slate-50 overflow-hidden flex items-center justify-center"></div>
+          <div class="grid grid-cols-2 gap-2 text-[11px]">
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><span class="block text-slate-400">Garantía</span><strong id="modalWarranty">12 meses</strong></div>
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><span class="block text-slate-400">Disponibilidad</span><strong id="modalStockText" class="text-emerald-600">En stock</strong></div>
+          </div>
+        </div>
+        <div class="md:col-span-7 flex flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <div>
+              <p id="modalCategory" class="text-xs font-bold uppercase tracking-wider text-[#FF6000]"></p>
+              <h2 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1"></h2>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-wrap items-baseline gap-3">
+              <span id="modalPrice" class="text-3xl font-black text-slate-900">$0.00</span>
+              <span id="modalOldPrice" class="hidden text-sm text-slate-400 line-through">$0.00</span>
+              <span id="modalDiscountBadge" class="hidden px-2 py-0.5 rounded bg-[#FF6000] text-white text-xs font-extrabold">-0%</span>
+            </div>
+            <p id="modalDesc" class="text-sm text-slate-600 leading-relaxed"></p>
+            <div class="border border-slate-200 rounded-lg overflow-hidden">
+              <table class="w-full text-xs"><tbody id="modalSpecsTable" class="divide-y divide-slate-200"></tbody></table>
+            </div>
+          </div>
+          <div class="space-y-3 pt-3 border-t border-slate-200">
+            <div class="flex items-center gap-3">
+              <div class="inline-flex items-center border border-slate-300 rounded-lg overflow-hidden bg-white">
+                <button id="modalQtyMinus" class="w-9 h-10 hover:bg-slate-100 font-bold">-</button>
+                <span id="modalQtyValue" class="w-10 text-center text-sm font-bold">1</span>
+                <button id="modalQtyPlus" class="w-9 h-10 hover:bg-slate-100 font-bold">+</button>
+              </div>
+              <button id="modalAddToCartBtn" class="flex-1 h-10 rounded-lg bg-[#FF6000] hover:bg-[#E65600] text-white font-bold text-sm">Agregar a cotización</button>
+            </div>
+            <button id="modalWhatsappBtn" class="w-full h-10 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm">Consultar por WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Comparador -->
+  <div id="compareModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-white rounded-xl max-w-5xl w-full max-h-[88vh] overflow-hidden shadow-2xl flex flex-col animate-in">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-[#111827] text-white">
+        <h3 class="font-bold text-base">Comparador técnico (máx. 4)</h3>
+        <div class="flex items-center gap-3">
+          <button id="clearCompareBtn" class="text-xs text-slate-300 hover:text-white underline">Vaciar</button>
+          <button id="closeCompareModalBtn" class="w-8 h-8 rounded-lg hover:bg-slate-800">✕</button>
+        </div>
+      </div>
+      <div id="compareTableContainer" class="overflow-auto p-5"></div>
+    </div>
+  </div>
+
+  <!-- Carrito WhatsApp -->
+  <div id="cartOverlay" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex justify-end">
+    <aside class="bg-white w-full max-w-md h-full shadow-2xl flex flex-col animate-in">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-[#111827] text-white">
+        <div><h3 class="font-bold text-base">Tu lista de cotización</h3><p class="text-[11px] text-slate-400">Cierre directo por WhatsApp</p></div>
+        <button id="closeCartBtn" class="w-8 h-8 rounded-lg hover:bg-slate-800">✕</button>
+      </div>
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50"></div>
+      <div class="border-t border-slate-200 p-4 space-y-3 bg-white max-h-[58%] overflow-y-auto">
+        <div class="space-y-1.5 text-xs">
+          <span class="font-bold text-slate-800">Entrega en Ecuador</span>
+          <label class="flex items-center justify-between p-2 rounded-lg border border-slate-200 cursor-pointer"><span class="flex items-center gap-2"><input type="radio" name="shippingMethod" value="pickup" class="accent-[#FF6000]" checked /> Retiro en local</span><strong class="text-emerald-600">$0.00</strong></label>
+          <label class="flex items-center justify-between p-2 rounded-lg border border-slate-200 cursor-pointer"><span class="flex items-center gap-2"><input type="radio" name="shippingMethod" value="guayaquil" class="accent-[#FF6000]" /> Envío Guayaquil</span><strong>$3.50</strong></label>
+          <label class="flex items-center justify-between p-2 rounded-lg border border-slate-200 cursor-pointer"><span class="flex items-center gap-2"><input type="radio" name="shippingMethod" value="nacional" class="accent-[#FF6000]" /> Envío Nacional</span><strong>$6.00</strong></label>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="custName" type="text" placeholder="Tu nombre" class="px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+          <input id="custCity" type="text" placeholder="Ciudad" class="px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+          <input id="custNotes" type="text" placeholder="Notas / RUC opcional" class="col-span-2 px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+        </div>
+        <div class="space-y-1 text-xs pt-2 border-t border-slate-200">
+          <div class="flex justify-between text-slate-600"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+          <div class="flex justify-between text-slate-600"><span>Envío</span><span id="cartShipping">$0.00</span></div>
+          <div class="flex justify-between text-base font-black text-slate-900 pt-1"><span>Total estimado</span><span id="cartTotal">$0.00 USD</span></div>
+        </div>
+        <button id="sendWhatsappOrderBtn" class="w-full py-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm">Enviar pedido por WhatsApp</button>
+      </div>
+    </aside>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] bg-[#111827] text-white text-xs font-semibold px-4 py-2.5 rounded-lg shadow-xl border border-slate-700">
+    <span id="toastMsg">Listo</span>
+  </div>
+
+  <script>
+    const STORAGE_CART_KEY = 'fastec_cart_v1';
+    const WHATSAPP_NUMBER = '593991234567'; // Reemplaza por tu número real
+    const STORE_NAME = 'FAST COMPUTER EC';
+    const BASE_CITY = 'Guayaquil, Ecuador';
+
+    const CATEGORIES = [
+      'Todas', 'Laptops', 'PC Armadas', 'Tarjetas Gráficas', 'Procesadores',
+      'Placas Madre', 'RAM', 'Almacenamiento', 'Fuentes y Cases', 'Monitores',
+      'Redes y Conectividad', 'Periféricos', 'Repuestos / Componentes'
+    ];
+    const SHIPPING_OPTIONS = {
+      pickup: { label: 'Retiro en local', cost: 0 },
+      guayaquil: { label: 'Envío Guayaquil', cost: 3.5 },
+      nacional: { label: 'Envío Nacional (Courier)', cost: 6.0 }
+    };
+
+    const state = {
+      products: [],
+      cart: [],
+      compare: [],
+      filters: { search: '', category: 'Todas', brand: 'ALL', condition: 'ALL', minPrice: '', maxPrice: '', inStockOnly: false, onSaleOnly: false },
+      sort: 'relevance',
+      viewMode: 'grid',
+      perPage: 24,
+      currentPage: 1,
+      activeProductSku: null,
+      modalQty: 1
+    };
+
+    const escapeHtml = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const formatUSD = n => '$' + Number(n || 0).toFixed(2);
+    const getDiscountPct = p => {
+      const price = Number(p.precio_usd) || 0, old = Number(p.precio_anterior_usd) || 0;
+      return (old > price && price > 0) ? Math.round(((old - price) / old) * 100) : 0;
+    };
+
+    function parseCsvText(csvText) {
+      const rows = []; let row = [], cell = '', q = false;
+      for (let i = 0; i < csvText.length; i++) {
+        const ch = csvText[i], next = csvText[i + 1];
+        if (ch === '"' && q && next === '"') { cell += '"'; i++; }
+        else if (ch === '"') q = !q;
+        else if (ch === ',' && !q) { row.push(cell.trim()); cell = ''; }
+        else if ((ch === '\n' || ch === '\r') && !q) {
+          if (ch === '\r' && next === '\n') i++;
+          row.push(cell.trim()); if (row.some(c => c !== '')) rows.push(row); row = []; cell = '';
+        } else cell += ch;
+      }
+      if (cell.length || row.length) { row.push(cell.trim()); if (row.some(c => c !== '')) rows.push(row); }
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => h.trim().toLowerCase());
+      return rows.slice(1).map((cols, idx) => {
+        const o = {}; headers.forEach((h, i) => o[h] = cols[i] ?? '');
+        return {
+          sku: String(o.sku || `SKU-${idx + 1}`).trim(),
+          nombre: String(o.nombre || '').trim(),
+          categoria: String(o.categoria || 'Repuestos / Componentes').trim(),
+          marca: String(o.marca || 'Genérico').trim(),
+          precio_usd: parseFloat(o.precio_usd || 0) || 0,
+          precio_anterior_usd: parseFloat(o.precio_anterior_usd || 0) || 0,
+          stock: parseInt(o.stock || 0, 10) || 0,
+          condicion: String(o.condicion || 'Nuevo').trim(),
+          garantia_meses: parseInt(o.garantia_meses || 12, 10) || 0,
+          badge: String(o.badge || '').trim(),
+          imagen_url: String(o.imagen_url || '').trim(),
+          specs: String(o.specs || '').trim(),
+          descripcion: String(o.descripcion || '').trim()
+        };
+      }).filter(p => p.nombre);
+    }
+
+    async function bootstrapCatalog() {
+      const badge = document.getElementById('catalogSourceBadge');
+      try {
+        const res = await fetch('./productos.csv', { cache: 'no-store' });
+        if (res.ok) {
+          const parsed = parseCsvText(await res.text());
+          if (parsed.length) {
+            state.products = parsed;
+            badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>${parsed.length} productos</span>`;
+            return;
+          }
+        }
+      } catch (e) {}
+      state.products = [];
+      badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span><span>Sin productos.csv</span>`;
+    }
+
+    function getFilteredProducts() {
+      const q = state.filters.search.trim().toLowerCase();
+      const minP = state.filters.minPrice !== '' ? parseFloat(state.filters.minPrice) : null;
+      const maxP = state.filters.maxPrice !== '' ? parseFloat(state.filters.maxPrice) : null;
+      let list = state.products.filter(p => {
+        if (state.filters.category !== 'Todas' && p.categoria !== state.filters.category) return false;
+        if (state.filters.brand !== 'ALL' && p.marca !== state.filters.brand) return false;
+        if (state.filters.condition !== 'ALL' && p.condicion !== state.filters.condition) return false;
+        if (state.filters.inStockOnly && p.stock <= 0) return false;
+        if (state.filters.onSaleOnly && getDiscountPct(p) <= 0) return false;
+        if (minP !== null && p.precio_usd < minP) return false;
+        if (maxP !== null && p.precio_usd > maxP) return false;
+        if (q && !`${p.nombre} ${p.marca} ${p.categoria} ${p.sku} ${p.specs} ${p.descripcion}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if (state.sort === 'price_asc') list.sort((a,b) => a.precio_usd - b.precio_usd);
+      if (state.sort === 'price_desc') list.sort((a,b) => b.precio_usd - a.precio_usd);
+      if (state.sort === 'discount_desc') list.sort((a,b) => getDiscountPct(b) - getDiscountPct(a));
+      if (state.sort === 'name_asc') list.sort((a,b) => a.nombre.localeCompare(b.nombre, 'es'));
+      return list;
+    }
+
+    function renderAll() {
+      const list = getFilteredProducts();
+      const total = list.length;
+      const pages = Math.max(1, Math.ceil(total / state.perPage));
+      state.currentPage = Math.min(state.currentPage, pages);
+      const start = (state.currentPage - 1) * state.perPage;
+      const pageItems = list.slice(start, start + state.perPage);
+
+      document.getElementById('resultsRangeText').textContent = total ? `${start + 1}–${Math.min(start + state.perPage, total)}` : '0–0';
+      document.getElementById('resultsTotalText').textContent = total;
+      document.getElementById('breadcrumbCategory').textContent = state.filters.category === 'Todas' ? 'Todo el Catálogo' : state.filters.category;
+
+      const container = document.getElementById('productsContainer');
+      const empty = document.getElementById('emptyState');
+      if (!pageItems.length) { container.innerHTML = ''; empty.classList.remove('hidden'); }
+      else {
+        empty.classList.add('hidden');
+        container.className = state.viewMode === 'grid'
+          ? 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4'
+          : 'flex flex-col gap-3';
+        container.innerHTML = pageItems.map(p => {
+          const disc = getDiscountPct(p);
+          const img = p.imagen_url ? `<img src="${escapeHtml(p.imagen_url)}" alt="${escapeHtml(p.nombre)}" class="w-full h-full object-cover" />` : `<div class="w-full h-full bg-slate-900 text-slate-400 flex items-center justify-center text-xs font-bold">${escapeHtml(p.categoria)}</div>`;
+          return `
+            <article onclick="openProductModal('${escapeHtml(p.sku)}')" class="bg-white border border-slate-200 hover:border-[#FF6000] rounded-xl overflow-hidden shadow-sm cursor-pointer transition flex ${state.viewMode === 'list' ? 'flex-row' : 'flex-col'}">
+              <div class="${state.viewMode === 'list' ? 'w-44 shrink-0' : 'aspect-[4/3]'} bg-slate-100 relative overflow-hidden">
+                ${img}
+                ${disc > 0 ? `<span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-[#FF6000] text-white text-[10px] font-extrabold">-${disc}%</span>` : ''}
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+                <div>
+                  <p class="text-[10px] font-bold uppercase text-slate-400">${escapeHtml(p.marca)} · ${escapeHtml(p.sku)}</p>
+                  <h3 class="text-sm font-bold text-slate-900 line-clamp-2 mt-0.5">${escapeHtml(p.nombre)}</h3>
+                  <p class="text-xs text-slate-500 line-clamp-2 mt-1">${escapeHtml(p.descripcion || p.specs)}</p>
+                </div>
+                <div class="flex items-baseline justify-between pt-2 border-t border-slate-100">
+                  <span class="text-lg font-black text-slate-900">${formatUSD(p.precio_usd)}</span>
+                  <span class="text-[11px] font-semibold ${p.stock > 0 ? 'text-emerald-600' : 'text-rose-500'}">${p.stock > 0 ? `Stock (${p.stock})` : 'Consultar'}</span>
+                </div>
+              </div>
+            </article>`;
+        }).join('');
+      }
+
+      const pag = document.getElementById('paginationBar');
+      pag.innerHTML = pages > 1 ? Array.from({length: pages}, (_, i) => `<button onclick="state.currentPage=${i+1};renderAll()" class="px-3 py-1.5 rounded-lg text-xs font-bold ${state.currentPage===i+1?'bg-[#FF6000] text-white':'bg-white border border-slate-200'}">${i+1}</button>`).join('') : '';
+    }
+
+    function openProductModal(sku) {
+      const p = state.products.find(x => x.sku === sku);
+      if (!p) return;
+      state.activeProductSku = sku;
+      state.modalQty = 1;
+      document.getElementById('modalBrand').textContent = p.marca;
+      document.getElementById('modalSku').textContent = p.sku;
+      document.getElementById('modalConditionBadge').textContent = p.condicion;
+      document.getElementById('modalWarranty').textContent = `${p.garantia_meses} meses`;
+      document.getElementById('modalStockText').textContent = p.stock > 0 ? `${p.stock} disponibles` : 'Consultar';
+      document.getElementById('modalCategory').textContent = p.categoria;
+      document.getElementById('modalTitle').textContent = p.nombre;
+      document.getElementById('modalPrice').textContent = formatUSD(p.precio_usd);
+      document.getElementById('modalDesc').textContent = p.descripcion || 'Sin descripción adicional.';
+      document.getElementById('modalQtyValue').textContent = '1';
+      document.getElementById('modalMedia').innerHTML = p.imagen_url ? `<img src="${escapeHtml(p.imagen_url)}" class="w-full h-full object-cover" />` : `<div class="text-xs text-slate-400 font-bold">${escapeHtml(p.categoria)}</div>`;
+      const old = document.getElementById('modalOldPrice'), discEl = document.getElementById('modalDiscountBadge'), pct = getDiscountPct(p);
+      if (pct > 0) { old.textContent = formatUSD(p.precio_anterior_usd); old.classList.remove('hidden'); discEl.textContent = `-${pct}%`; discEl.classList.remove('hidden'); }
+      else { old.classList.add('hidden'); discEl.classList.add('hidden'); }
+      const specs = (p.specs || '').split('|').map(s => s.trim()).filter(Boolean);
+      document.getElementById('modalSpecsTable').innerHTML = specs.map(s => `<tr><td class="px-3 py-2 text-slate-700">${escapeHtml(s)}</td></tr>`).join('') || '<tr><td class="px-3 py-2 text-slate-400">Sin especificaciones</td></tr>';
+      document.getElementById('productModal').classList.remove('hidden');
+    }
+
+    function renderCart() {
+      try { state.cart = JSON.parse(localStorage.getItem(STORAGE_CART_KEY) || '[]'); } catch(e) {}
+      const count = state.cart.reduce((s,i) => s + i.qty, 0);
+      const sub = state.cart.reduce((s,i) => s + i.qty * Number(i.precio_usd||0), 0);
+      const shipKey = document.querySelector('input[name="shippingMethod"]:checked')?.value || 'pickup';
+      const ship = SHIPPING_OPTIONS[shipKey].cost;
+      document.getElementById('cartCountBadge').textContent = count;
+      document.getElementById('headerCartTotal').textContent = formatUSD(sub);
+      document.getElementById('cartSubtotal').textContent = formatUSD(sub);
+      document.getElementById('cartShipping').textContent = formatUSD(ship);
+      document.getElementById('cartTotal').textContent = formatUSD(sub + ship) + ' USD';
+      document.getElementById('cartItemsContainer').innerHTML = state.cart.length ? state.cart.map((i,idx) => `<div class="bg-white border border-slate-200 rounded-lg p-3 flex justify-between items-center text-xs"><div><strong>${escapeHtml(i.nombre)}</strong><div class="text-slate-500">${i.qty} x ${formatUSD(i.precio_usd)}</div></div><button onclick="removeCart(${idx})" class="text-rose-600 font-bold">✕</button></div>`).join('') : '<p class="text-xs text-slate-500 text-center py-6">Lista vacía</p>';
+    }
+    window.removeCart = idx => { state.cart.splice(idx,1); localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(state.cart)); renderCart(); };
+
+    function populateFilters() {
+      document.getElementById('topCategoryNav').innerHTML = CATEGORIES.map(c => `<button data-cat="${c}" class="px-3 py-1.5 rounded-md whitespace-nowrap ${state.filters.category===c?'bg-[#FF6000] text-white font-bold':'text-slate-300 hover:bg-slate-800'}">${c}</button>`).join('');
+      document.getElementById('filterCategorySelect').innerHTML = CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('');
+      const brands = ['ALL', ...new Set(state.products.map(p => p.marca).filter(Boolean))];
+      document.getElementById('filterBrandSelect').innerHTML = brands.map(b => `<option value="${b}">${b==='ALL'?'Todas las marcas':b}</option>`).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await bootstrapCatalog();
+      populateFilters();
+      renderAll();
+      renderCart();
+
+      document.getElementById('topCategoryNav').addEventListener('click', e => { if (e.target.dataset.cat) { state.filters.category = e.target.dataset.cat; state.currentPage = 1; populateFilters(); renderAll(); }});
+      document.querySelectorAll('[data-quick-cat]').forEach(b => b.addEventListener('click', () => { state.filters.category = b.dataset.quickCat; state.currentPage = 1; populateFilters(); renderAll(); }));
+      document.getElementById('globalSearchInput').addEventListener('input', e => { state.filters.search = e.target.value; state.currentPage = 1; renderAll(); });
+      document.getElementById('filterCategorySelect').addEventListener('change', e => { state.filters.category = e.target.value; renderAll(); });
+      document.getElementById('filterBrandSelect').addEventListener('change', e => { state.filters.brand = e.target.value; renderAll(); });
+      document.querySelectorAll('input[name="filterCondition"]').forEach(r => r.addEventListener('change', e => { state.filters.condition = e.target.value; renderAll(); }));
+      document.getElementById('filterInStock').addEventListener('change', e => { state.filters.inStockOnly = e.target.checked; renderAll(); });
+      document.getElementById('filterOnSale').addEventListener('change', e => { state.filters.onSaleOnly = e.target.checked; renderAll(); });
+      document.getElementById('filterPriceMin').addEventListener('input', e => { state.filters.minPrice = e.target.value; renderAll(); });
+      document.getElementById('filterPriceMax').addEventListener('input', e => { state.filters.maxPrice = e.target.value; renderAll(); });
+      document.getElementById('sortSelect').addEventListener('change', e => { state.sort = e.target.value; renderAll(); });
+      document.getElementById('perPageSelect').addEventListener('change', e => { state.perPage = Number(e.target.value); renderAll(); });
+      document.getElementById('viewGridBtn').addEventListener('click', () => { state.viewMode = 'grid'; renderAll(); });
+      document.getElementById('viewListBtn').addEventListener('click', () => { state.viewMode = 'list'; renderAll(); });
+      document.getElementById('closeProductModalBtn').addEventListener('click', () => document.getElementById('productModal').classList.add('hidden'));
+      document.getElementById('modalQtyMinus').addEventListener('click', () => { state.modalQty = Math.max(1, state.modalQty-1); document.getElementById('modalQtyValue').textContent = state.modalQty; });
+      document.getElementById('modalQtyPlus').addEventListener('click', () => { state.modalQty++; document.getElementById('modalQtyValue').textContent = state.modalQty; });
+      document.getElementById('modalAddToCartBtn').addEventListener('click', () => {
+        const p = state.products.find(x => x.sku === state.activeProductSku); if (!p) return;
+        const ex = state.cart.find(c => c.sku === p.sku);
+        if (ex) ex.qty += state.modalQty; else state.cart.push({...p, qty: state.modalQty});
+        localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(state.cart));
+        renderCart(); document.getElementById('productModal').classList.add('hidden'); document.getElementById('cartOverlay').classList.remove('hidden');
+      });
+      document.getElementById('openCartBtn').addEventListener('click', () => document.getElementById('cartOverlay').classList.remove('hidden'));
+      document.getElementById('closeCartBtn').addEventListener('click', () => document.getElementById('cartOverlay').classList.add('hidden'));
+      document.querySelectorAll('input[name="shippingMethod"]').forEach(r => r.addEventListener('change', renderCart));
+      document.getElementById('sendWhatsappOrderBtn').addEventListener('click', () => {
+        if (!state.cart.length) return;
+        const name = document.getElementById('custName').value.trim(), city = document.getElementById('custCity').value.trim();
+        const shipKey = document.querySelector('input[name="shippingMethod"]:checked')?.value || 'pickup';
+        const lines = state.cart.map(i => `• [${i.sku}] ${i.nombre} x${i.qty} (${formatUSD(i.qty*i.precio_usd)})`);
+        const msg = `Hola ${STORE_NAME}, quiero cotizar:\n${lines.join('\n')}\nEntrega: ${SHIPPING_OPTIONS[shipKey].label}\nCliente: ${name || '-'} (${city || '-'})`;
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+      });
+      document.getElementById('footerWhatsappBtn').addEventListener('click', () => window.open(`https://wa.me/${WHATSAPP_NUMBER}`, '_blank'));
+      document.getElementById('topBarHelpBtn').addEventListener('click', () => window.open(`https://wa.me/${WHATSAPP_NUMBER}`, '_blank'));
+    });
+  </script>
+</body>
+</html>
